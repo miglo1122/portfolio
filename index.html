@@ -384,7 +384,7 @@ $("#role").innerHTML = "// " + esc(DATA.role);
 $("#statustxt").textContent = DATA.statusText || "STATUS · AVAILABLE";
 $("#s-name").textContent = DATA.name;
 $("#s-email").textContent = DATA.email;
-$("#s-pgp").textContent = DATA.pgp || "— додайте відбиток PGP у DATA.pgp —";
+if ($("#s-pgp")) $("#s-pgp").textContent = DATA.pgp || "— додайте відбиток PGP у DATA.pgp —";
 $("#mcount").textContent = "[" + mDone + "/" + DATA.machines.length + "]";
 $("#ccount").textContent = "[" + cDone + "/" + DATA.challenges.length + "]";
 
