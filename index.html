@@ -6,7 +6,8 @@
 <title>Кіберпортфоліо</title>
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link rel="preconnect" href="https://cdnjs.cloudflare.com" crossorigin>
-<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500;700&display=swap">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500;700&display=swap" media="print" onload="this.media='all'">
+<noscript><link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500;700&display=swap"></noscript>
 <style>
 /* VOICE elite telemetry lab: dark, surgical, engineered, restrained
    IDEA a reconnaissance console as industrial design — hairline structure, tabular data, one ice-cyan signal
@@ -293,7 +294,7 @@ html{scroll-behavior:smooth}
 <div id="toast"></div>
 
 <!-- Three.js як звичайний скрипт (UMD, глобальний THREE) — без модулів/importmap -->
-<script src="https://cdnjs.cloudflare.com/ajax/libs/three.js/r128/three.min.js"></script>
+<script defer src="https://cdnjs.cloudflare.com/ajax/libs/three.js/r128/three.min.js"></script>
 
 <script>
 /* ╔══════════════════════════════════════════════════════════════╗
@@ -588,7 +589,7 @@ if (!mobile) addEventListener("pointerover", function (e) { if (e.target.closest
 
 <!-- 3D-надбудова: узлова решітка на Three.js (UMD). Якщо THREE/WebGL недоступні — сайт працює без неї. -->
 <script>
-(function () {
+addEventListener("load", function () {
   var canvas = document.getElementById("gl");
   var reduce = matchMedia("(prefers-reduced-motion: reduce)").matches;
   var mobile = matchMedia("(max-width: 760px)").matches || matchMedia("(hover: none)").matches;
@@ -658,7 +659,7 @@ if (!mobile) addEventListener("pointerover", function (e) { if (e.target.closest
   }
   loop();
   addEventListener("beforeunload", function () { try { renderer.dispose(); coreGeo.dispose(); coreMat.dispose(); } catch (e) {} });
-})();
+});
 </script>
 
 <!-- ============================================================
