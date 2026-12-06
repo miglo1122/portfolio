@@ -279,7 +279,7 @@ html{scroll-behavior:smooth}
     </div>
   </div>
   <div class="socials reveal" id="socials"></div>
-  <p class="legal reveal">Усі роботи виконано виключно в авторизованих лабораторіях і на платформі Hack The Box. Бейджі та сертифікати підтверджують виконання завдань 5-го семестру.</p>
+  <p class="legal reveal">Усі роботи виконано виключно в авторизованих лабораторіях і на платформі Hack The Box. Бейджі та сертифікати підтверджують виконання завдань 5-го семестру. · <button class="plink" id="privacyLink">Приватність</button></p>
 </div></footer>
 
 <div id="scrim"></div>
@@ -322,7 +322,7 @@ var DATA = {
     { title: "Defense Engineering", desc: "Висновки з атак → рекомендації з усунення й зміцнення.", specs: ["Hardening", "Detection", "Remediation"] },
   ],
   machines: [
-    { name: "Machine 01", os: "linux",   diff: "Easy",   done: false, url: "", surface: "", method: "" },
+    { name: "Cap", os: "linux",   diff: "Easy",   done: true, url: "https://labs.hackthebox.com/achievement/machine/4322536/351", surface: "FTP (vsftpd 3.0.3) · SSH · HTTP (Flask/gunicorn «Секьюріті-дешборд»)", method: "IDOR у /download/<id>: pcap #0 містить FTP-сесію nathan відкритим текстом → ті самі креди підійшли до SSH (user). PrivEsc: cap_setuid на /usr/bin/python3.8 → os.setuid(0) → root." },
     { name: "Machine 02", os: "linux",   diff: "Easy",   done: false, url: "", surface: "", method: "" },
     { name: "Machine 03", os: "windows", diff: "Easy",   done: false, url: "", surface: "", method: "" },
     { name: "Machine 04", os: "linux",   diff: "Medium", done: false, url: "", surface: "", method: "" },
@@ -945,6 +945,107 @@ body.recon-admin #reconToggle{display:block}
   }});
 
   render();
+})();
+</script>
+<!-- ============================================================
+     ПРИВАТНІСТЬ + АНАЛІТИКА (згода відвідувача, без cookie)
+     Реальних відвідувачів видно в панелі аналітики (Umami/Plausible),
+     а НЕ тут на сторінці. Тут лише згода і завантаження лічильника.
+     ============================================================ -->
+<style>
+.plink{color:var(--cy);background:none;border:none;cursor:pointer;font:inherit;padding:0;text-decoration:underline}
+#consent{position:fixed;z-index:70;left:16px;right:16px;bottom:16px;max-width:560px;margin:0 auto;
+  background:rgba(11,13,18,.96);backdrop-filter:blur(14px);border:1px solid var(--line2);border-radius:14px;
+  padding:16px 18px;box-shadow:0 20px 60px rgba(0,0,0,.6);display:none;
+  font:13px/1.55 "Space Grotesk",sans-serif;color:var(--ink)}
+#consent.show{display:block}
+#consent p{margin:0 0 12px}
+#consent .row{display:flex;gap:10px;flex-wrap:wrap;align-items:center}
+#consent button:not(.plink){font:600 12px "JetBrains Mono",monospace;letter-spacing:.06em;cursor:pointer;
+  border-radius:999px;padding:9px 16px;border:1px solid var(--line2);background:var(--surf);color:var(--ink)}
+#consent button.ok{background:var(--cy);border-color:var(--cy);color:#04121c}
+#privacy{position:fixed;inset:0;z-index:80;display:none;place-items:center;background:rgba(0,0,0,.6);padding:20px}
+#privacy.show{display:grid}
+#privacy .card{max-width:600px;max-height:82vh;overflow:auto;background:var(--surf);border:1px solid var(--line2);
+  border-radius:16px;padding:26px 28px;font:14px/1.6 "Space Grotesk",sans-serif;color:var(--ink)}
+#privacy h3{margin:0 0 6px;font-size:18px}
+#privacy h4{margin:18px 0 4px;color:var(--cy);font:600 12px "JetBrains Mono",monospace;letter-spacing:.1em}
+#privacy p{margin:0 0 8px;color:var(--soft)}
+#privacy button:not(.plink){font:600 12px "JetBrains Mono",monospace;letter-spacing:.06em;cursor:pointer;
+  border-radius:999px;padding:9px 16px;border:1px solid var(--line2);background:var(--surf);color:var(--ink);margin-top:18px;margin-right:10px}
+#privacy button.ok{background:var(--cy);border-color:var(--cy);color:#04121c}
+</style>
+
+<div id="consent" role="dialog" aria-label="Згода на аналітику">
+  <p>Цей сайт рахує відвідування за допомогою приватної аналітики — <b>без файлів cookie</b> і без персональних даних (орієнтовно: країна, тип пристрою, переглянуті сторінки). Дозволити збір знеособленої статистики?</p>
+  <div class="row">
+    <button class="ok" id="cOk">Дозволити</button>
+    <button id="cNo">Відхилити</button>
+    <button class="plink" id="cMore">Докладніше</button>
+  </div>
+</div>
+
+<div id="privacy" role="dialog" aria-label="Приватність">
+  <div class="card">
+    <h3>Приватність</h3>
+    <p>Нижче — що саме збирає цей сайт і навіщо.</p>
+    <h4>ЩО ЗБИРАЄТЬСЯ</h4>
+    <p>Знеособлена статистика відвідувань: приблизна країна, тип пристрою та браузер, переглянуті сторінки й джерело переходу. <b>Без файлів cookie, без імен, пошти чи точної геолокації.</b></p>
+    <h4>НАВІЩО</h4>
+    <p>Щоб розуміти, скільки людей переглядає портфоліо та з яких пристроїв. Дані агреговані, не використовуються для реклами чи продажу.</p>
+    <h4>ХТО ОБРОБЛЯЄ</h4>
+    <p>Приватний сервіс аналітики (Umami / Plausible). Дані не передаються третім особам.</p>
+    <h4>ВАШ ВИБІР</h4>
+    <p>Збір працює лише після вашої згоди. Змінити рішення можна будь-коли кнопкою нижче.</p>
+    <button id="pReset" class="ok">Змінити вибір</button>
+    <button id="pClose">Закрити</button>
+  </div>
+</div>
+
+<script>
+(function(){
+  "use strict";
+  /* ===== НАЛАШТУВАННЯ АНАЛІТИКИ ================================
+     Обери провайдера і встав свій ідентифікатор.
+     Поки порожньо — згода працює, але лічильник не вантажиться
+     (сайт не ламається). Як отримати ID — див. інструкцію. */
+  var ANALYTICS = {
+    provider: "umami",                              // "umami" | "plausible" | "none"
+    umamiSrc: "https://cloud.umami.is/script.js",   // або свій self-hosted URL
+    umamiWebsiteId: "",                             // ← ВСТАВ Website ID з Umami
+    plausibleSrc: "https://plausible.io/js/script.js",
+    plausibleDomain: ""                             // ← або домен для Plausible
+  };
+  /* ============================================================ */
+  var CKEY="privacy_consent", loaded=false;
+  function g(id){return document.getElementById(id);}
+  function get(){try{return localStorage.getItem(CKEY);}catch(e){return null;}}
+  function set(v){try{localStorage.setItem(CKEY,v);}catch(e){}}
+  function load(){
+    if(loaded) return; loaded=true;
+    var s=document.createElement("script"); s.async=true; s.defer=true;
+    if(ANALYTICS.provider==="umami" && ANALYTICS.umamiWebsiteId){
+      s.src=ANALYTICS.umamiSrc; s.setAttribute("data-website-id",ANALYTICS.umamiWebsiteId);
+      document.head.appendChild(s);
+    } else if(ANALYTICS.provider==="plausible" && ANALYTICS.plausibleDomain){
+      s.src=ANALYTICS.plausibleSrc; s.setAttribute("data-domain",ANALYTICS.plausibleDomain);
+      document.head.appendChild(s);
+    } else {
+      console.info("[analytics] згоду надано, але провайдер не налаштований — встав ідентифікатор у ANALYTICS.");
+    }
+  }
+  function showBanner(){ if(g("consent")) g("consent").classList.add("show"); }
+  function hideBanner(){ if(g("consent")) g("consent").classList.remove("show"); }
+  var c=get();
+  if(c==="granted"){ load(); }
+  else if(c!=="denied"){ showBanner(); }
+  if(g("cOk")) g("cOk").onclick=function(){set("granted");hideBanner();load();};
+  if(g("cNo")) g("cNo").onclick=function(){set("denied");hideBanner();};
+  if(g("cMore")) g("cMore").onclick=function(){g("privacy").classList.add("show");};
+  var pl=g("privacyLink"); if(pl) pl.onclick=function(){g("privacy").classList.add("show");};
+  if(g("pClose")) g("pClose").onclick=function(){g("privacy").classList.remove("show");};
+  if(g("pReset")) g("pReset").onclick=function(){try{localStorage.removeItem(CKEY);}catch(e){} g("privacy").classList.remove("show"); showBanner();};
+  if(g("privacy")) g("privacy").addEventListener("click",function(e){if(e.target===g("privacy"))g("privacy").classList.remove("show");});
 })();
 </script>
 </body>
