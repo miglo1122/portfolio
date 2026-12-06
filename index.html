@@ -322,9 +322,9 @@ var DATA = {
     { title: "Defense Engineering", desc: "Висновки з атак → рекомендації з усунення й зміцнення.", specs: ["Hardening", "Detection", "Remediation"] },
   ],
   machines: [
-    { name: "Cap", os: "linux",   diff: "Easy",   done: true, url: "https://labs.hackthebox.com/achievement/machine/4322536/351", surface: "FTP (vsftpd 3.0.3) · SSH · HTTP (Flask/gunicorn «Секьюріті-дешборд»)", method: "IDOR у /download/<id>: pcap #0 містить FTP-сесію nathan відкритим текстом → ті самі креди підійшли до SSH (user). PrivEsc: cap_setuid на /usr/bin/python3.8 → os.setuid(0) → root." },
-    { name: "Machine 02", os: "linux",   diff: "Easy",   done: false, url: "", surface: "", method: "" },
-    { name: "Machine 03", os: "windows", diff: "Easy",   done: false, url: "", surface: "", method: "" },
+    { name: "Cap", os: "linux",   diff: "Easy",   done: true, date: "05.12.2026", xp: 450, rank: "#116990", state: "Retired", url: "https://labs.hackthebox.com/achievement/machine/4322536/351", surface: "FTP (vsftpd 3.0.3) · SSH · HTTP (Flask/gunicorn «Секьюріті-дешборд»)", method: "IDOR у /download/<id>: pcap #0 містить FTP-сесію nathan відкритим текстом → ті самі креди підійшли до SSH (user). PrivEsc: cap_setuid на /usr/bin/python3.8 → os.setuid(0) → root." },
+    { name: "DoubleTake", os: "linux",   diff: "Easy",   done: true, date: "06.12.2026", xp: 450, rank: "#2629", state: "Retired", url: "https://labs.hackthebox.com/achievement/machine/4322536/1018", surface: "Retired-машина Hack The Box · Linux", method: "Машину пройдено (pwned) 06.12.2026: +450 XP, машинний ранг #2629. Детальний write-up буде додано згодом." },
+    { name: "TwoMillion", os: "linux",   diff: "Easy",   done: true, date: "06.12.2026", xp: 450, rank: "#26901", state: "Retired", url: "https://labs.hackthebox.com/achievement/machine/4322536/547", surface: "SSH (OpenSSH) · HTTP (nginx, 2million.htb — стара платформа HTB з інвайт-кодами та REST API /api/v1)", method: "Деобфускація inviteapi.min.js → генерація інвайт-коду (ROT13 + Base64) → реєстрація. Перелік маршрутів API → PUT /api/v1/admin/settings/update (broken access control: is_admin=1) → command injection у полі username ендпоінта /admin/vpn/generate → shell www-data. Креди з .env → SSH як admin (user). PrivEsc: вразливе ядро — CVE-2023-0386 (OverlayFS/FUSE) → root." },
     { name: "Machine 04", os: "linux",   diff: "Medium", done: false, url: "", surface: "", method: "" },
     { name: "Machine 05", os: "windows", diff: "Medium", done: false, url: "", surface: "", method: "" },
     { name: "Machine 06", os: "linux",   diff: "Medium", done: false, url: "", surface: "", method: "" },
@@ -405,7 +405,7 @@ function opCard(m, i, kind) {
   var done = m.done;
   if (kind === "machine") {
     return '<div class="op" data-machine="' + i + '"><div class="top"><div class="name">' + (OS[m.os] || "") + esc(m.name) + '</div><span class="flag ' + (done ? "ok" : "wait") + '">' + (done ? "OWNED" : "PENDING") + '</span></div>' +
-      '<div class="meta"><span class="diff">' + esc(m.os) + ' · <b style="color:' + diffColor(m.diff) + '">' + esc(m.diff) + '</b></span></div>' +
+      '<div class="meta"><span class="diff">' + esc(m.os) + ' · <b style="color:' + diffColor(m.diff) + '">' + esc(m.diff) + '</b></span>' + (m.date ? '<span class="chip">' + esc(m.date) + '</span>' : '') + (m.xp ? '<span class="chip cat">+' + esc(m.xp) + ' XP</span>' : '') + '</div>' +
       '<div class="go">технічне досьє →</div></div>';
   }
   var u = safe(m.url);
@@ -453,6 +453,8 @@ function openMachine(i) {
   $("#d-body").innerHTML = '<dl>' +
     '<div><dt>Target class</dt><dd>' + esc(m.os === "windows" ? "Windows host" : "Linux host") + ' · ' + esc(m.diff) + '</dd></div>' +
     '<div><dt>Status</dt><dd>' + (m.done ? "Owned (user + root)" : "Pending") + '</dd></div>' +
+    (m.date ? '<div><dt>Pwn date</dt><dd class="mono">' + esc(m.date) + '</dd></div>' : '') +
+    (m.xp || m.rank ? '<div><dt>HTB stats</dt><dd class="mono">' + [m.xp ? '+' + esc(m.xp) + ' XP' : '', m.rank ? 'machine rank ' + esc(m.rank) : '', m.state ? esc(m.state) : ''].filter(Boolean).join(' · ') + '</dd></div>' : '') +
     '<div><dt>Attack surface</dt><dd class="mono">' + (esc(m.surface) || "— заповніть у DATA (surface) —") + '</dd></div>' +
     '<div><dt>Methodology</dt><dd class="mono">' + (esc(m.method) || "— заповніть у DATA (method) —") + '</dd></div>' +
     '</dl>' + (u ? '<a class="cta" href="' + esc(u) + '" target="_blank" rel="noopener" style="align-self:flex-start">Відкрити на HTB <span class="ar">↗</span></a>' : "");
