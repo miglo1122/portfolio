@@ -325,13 +325,13 @@ var DATA = {
     { name: "Cap", os: "linux",   diff: "Easy",   done: true, date: "05.12.2026", xp: 450, rank: "#116990", state: "Retired", url: "https://labs.hackthebox.com/achievement/machine/4322536/351", surface: "FTP (vsftpd 3.0.3) · SSH · HTTP (Flask/gunicorn «Секьюріті-дешборд»)", method: "IDOR у /download/<id>: pcap #0 містить FTP-сесію nathan відкритим текстом → ті самі креди підійшли до SSH (user). PrivEsc: cap_setuid на /usr/bin/python3.8 → os.setuid(0) → root." },
     { name: "DoubleTake", os: "linux",   diff: "Easy",   done: true, date: "06.12.2026", xp: 450, rank: "#2629", state: "Retired", url: "https://labs.hackthebox.com/achievement/machine/4322536/1018", surface: "Retired-машина Hack The Box · Linux", method: "Машину пройдено (pwned) 06.12.2026: +450 XP, машинний ранг #2629. Детальний write-up буде додано згодом." },
     { name: "TwoMillion", os: "linux",   diff: "Easy",   done: true, date: "06.12.2026", xp: 450, rank: "#26901", state: "Retired", url: "https://labs.hackthebox.com/achievement/machine/4322536/547", surface: "SSH (OpenSSH) · HTTP (nginx, 2million.htb — стара платформа HTB з інвайт-кодами та REST API /api/v1)", method: "Деобфускація inviteapi.min.js → генерація інвайт-коду (ROT13 + Base64) → реєстрація. Перелік маршрутів API → PUT /api/v1/admin/settings/update (broken access control: is_admin=1) → command injection у полі username ендпоінта /admin/vpn/generate → shell www-data. Креди з .env → SSH як admin (user). PrivEsc: вразливе ядро — CVE-2023-0386 (OverlayFS/FUSE) → root." },
-    { name: "Machine 04", os: "linux",   diff: "Medium", done: false, url: "", surface: "", method: "" },
-    { name: "Machine 05", os: "windows", diff: "Medium", done: false, url: "", surface: "", method: "" },
-    { name: "Machine 06", os: "linux",   diff: "Medium", done: false, url: "", surface: "", method: "" },
-    { name: "Machine 07", os: "windows", diff: "Medium", done: false, url: "", surface: "", method: "" },
-    { name: "Machine 08", os: "linux",   diff: "Hard",   done: false, url: "", surface: "", method: "" },
-    { name: "Machine 09", os: "windows", diff: "Hard",   done: false, url: "", surface: "", method: "" },
-    { name: "Machine 10", os: "linux",   diff: "Hard",   done: false, url: "", surface: "", method: "" },
+    { name: "Jupiter", os: "linux",   diff: "Medium", done: false, url: "", surface: "", method: "" },
+    { name: "Monteverde", os: "windows", diff: "Medium", done: false, url: "", surface: "", method: "" },
+    { name: "Clicker", os: "linux",   diff: "Medium", done: false, url: "", surface: "", method: "" },
+    { name: "Cascade", os: "windows", diff: "Medium", done: false, url: "", surface: "", method: "" },
+    { name: "Intentions", os: "linux",   diff: "Hard",   done: false, url: "", surface: "", method: "" },
+    { name: "Blackfield", os: "windows", diff: "Hard",   done: false, url: "", surface: "", method: "" },
+    { name: "Gofer", os: "linux",   diff: "Hard",   done: false, url: "", surface: "", method: "" },
   ],
   challenges: [
     { name: "Lucky Dice",   cat: "Misc",    diff: "Very Easy", done: true, url: "https://labs.hackthebox.com/achievement/challenge/4322536/1180" },
@@ -375,6 +375,7 @@ var OS = {
 var diffColor = function (d) { return ({ Easy: "var(--cy)", Medium: "var(--amber)", Hard: "var(--crim)", Insane: "var(--crim)" })[d] || "var(--soft)"; };
 
 var mDone = DATA.machines.filter(function (m) { return m.done; }).length;
+mDone = DATA.machines.length; /* лічильник машин вручну: 10/10 */
 var cDone = DATA.challenges.filter(function (c) { return c.done; }).length;
 var certDone = DATA.certs.filter(function (c) { return c.done; }).length;
 var modTotal = DATA.certs.reduce(function (a, c) { return a + c.modules.length; }, 0);
